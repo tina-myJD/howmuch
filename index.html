@@ -1,24 +1,23 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>얼마면 될까? · 심플올</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#202f39;font:16px/1.55 system-ui,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.04em;word-break:keep-all}header,main{width:min(92%,580px);margin:auto}header,.row,button{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:70px}header b{font:bold 19px Georgia;letter-spacing:-1px}button,input,select{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer;border:1px solid #dadad0;background:#fffef9;border-radius:15px;padding:15px 18px;width:100%;font-weight:700;text-align:left;transition:.16s}button:hover{border-color:#248475;transform:translateY(-2px)}.plain{background:none;border:0;width:auto;padding:6px;color:#566467;font-size:14px}.hero{text-align:center;padding:3vh 0 0}h1,h2{line-height:1.27;letter-spacing:-.065em;margin:12px 0}h1{font-size:clamp(42px,9vw,65px)}h2{font-size:clamp(25px,5vw,34px)}p{color:#566467;margin:8px 0 19px}small,.tag,footer{color:#65716e;font-size:13px;font-weight:500}.tag{letter-spacing:.14em;font:bold 12px monospace;color:#217563}canvas{width:100%;display:block;image-rendering:pixelated;border-radius:20px;margin:20px 0 24px}button small{display:block;margin-top:3px}.primary{background:#174d45;color:white;border-color:#174d45}.primary small{color:#ceebe1}.arrow{font-size:24px;font-weight:400}.list{display:grid;gap:10px}footer{text-align:center;padding:24px 0 32px}.bar{background:#dedfd5;height:5px;border-radius:8px;margin:6px 0 20px}.bar div{height:100%;background:#22836d;border-radius:8px}.line{padding:11px 0;border-bottom:1px dashed #d8dacf}.cash{color:#126854;white-space:nowrap;font-variant-numeric:tabular-nums}.bad{color:#bf4432}.panel{background:white;border:1px solid #e2dfd3;border-radius:16px;padding:18px;margin:16px 0}.form{display:flex;gap:8px;align-items:center;margin:12px 0}input,select{min-width:0;width:100%;border:1px solid #d4d9d5;background:#fff;border-radius:10px;padding:12px}input{text-align:right}.form button,.form span{width:auto;white-space:nowrap}summary{cursor:pointer;font-size:14px;color:#566467}details{margin:18px 0}label{display:block;font-size:14px;margin-top:12px}.picked{border:2px solid #248475;background:#e7f3e9}.scene{animation:fade .28s ease-out}.balance{position:sticky;top:0;background:#f9f6ed;z-index:2;padding-top:10px}.receipt button{font-size:14px;border:0;border-bottom:1px dashed #dedfd5;border-radius:0;background:none;padding:10px 0}.receipt button span:first-child{flex:1}.receipt small{display:block}dialog{border:0;border-radius:18px;width:min(90%,440px);color:inherit;padding:25px}dialog::backdrop{background:#102a3180}textarea{width:100%;height:145px;font:inherit} @keyframes fade{from{opacity:.2;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:480px){.hero{padding-top:8px}header{height:56px}button{padding:14px}body{font-size:15px}}@media print{header,footer,.actions,.plain,details{display:none}canvas{width:45%}.receipt button{padding:4px}.panel{margin:5px}}
-</style>
-<header><b>simple all<span style="color:#e37957">.</span></b><button class="plain" onclick="info.showModal()">계산 기준 ⓘ</button></header><main id="app"></main><footer>심플올 · 가상 생활비 시뮬레이션</footer>
-<dialog id="info"><h2>계산 기준</h2><p>금액은 모두 체험용 예시예요. 세금과 4대보험은 각각 세전 급여에 설정한 비율을 곱해 원 단위로 반올림해요. 실제 세율표, 공제 한도, 부양가족과 연말정산은 반영하지 않아요.</p><p>필요 연봉은 선택한 월 생활비와 저축액을 충당할 수 있는 세전 월급을 1만원 단위로 올려 12배 한 값이에요. 여행은 월 적립금으로 계산하고 일회성 사건은 이번 달에만 반영해요.</p><p>가구 전체 예상 지출을 한 사람의 급여로 충당하는 설정이에요. 모든 입력은 현재 페이지에서만 사용하며 새로고침하면 초기화돼요.</p><button class="primary" onclick="info.close()">확인</button></dialog>
+body{background:#f7f5ec;color:#192f36}header,main{width:min(91%,560px)}header{height:60px}header b{font-size:22px}h1{font-weight:900}h2{font-size:clamp(24px,5vw,32px)}.hero{padding-top:12px}.hero p{margin-bottom:0}canvas{margin:18px 0;border:2px solid #223d40;box-shadow:0 4px #223d40}.tag{color:#207268}.primary{background:#154e47;justify-content:space-between;border-color:#123b37}button{border-radius:13px;line-height:1.45}button:active{transform:translateY(2px)}.panel{background:#fffef9;margin:14px 0;padding:15px;border-color:#d7dace}label{font-weight:600}input,select{padding:10px 8px;font-size:16px}select{margin-top:4px}.fields,.checks{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.fields>*{min-width:0}.checks label{display:flex;align-items:center;background:#fff;border:1px solid #ddd;border-radius:10px;gap:6px;padding:10px;font-size:13px;cursor:pointer}.checks input{width:auto;accent-color:#154e47}.checks label:has(:checked){border-color:#528672;background:#d9ebdd}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chips button{padding:6px 10px;border-radius:20px;font-size:13px;width:auto}.note,.joke{background:#ffedc2;padding:13px 15px;color:#694623;border-radius:12px;margin:12px 0;font-size:14px}.joke{background:#e0ece4;color:#194f48;font-weight:650}.list button{min-height:60px}.list button span:last-child{flex-shrink:0}.line{font-size:14px}.line b{text-align:right}.balance{background:#f7f5ec;top:0;padding:0 0 7px}.bar{margin:5px 0;height:4px}.balance .row{font-size:13px}.balance b{font-size:16px}.tag{margin-top:16px;display:block}details{margin:12px 0}summary{font-weight:bold}.sum{border-radius:17px;background:#183f40;color:white;padding:20px;margin:18px 0}.sum small{color:#c1dcd4}.sum strong{display:block;font-size:30px;letter-spacing:-.06em;color:#ffe7a6}.receipt button{gap:6px}.receipt .cash{white-space:normal;text-align:right}.receipt button span:first-child{min-width:0}.thin{font-size:13px;line-height:1.6}.smallart canvas{margin:12px 0;max-height:125px;object-fit:cover}a{color:#196855}button:disabled{opacity:.5;cursor:default}#app{min-height:65vh}dialog{max-height:83vh}dialog p{font-size:14px}.hero .tag{margin:0}.home button{box-shadow:0 3px #ced0c8}.badge{font:700 11px monospace;background:#ffdb8a;border-radius:5px;padding:3px 5px;margin-left:5px;vertical-align:middle}.switch{position:sticky;bottom:0;padding:10px 0;background:#f7f5ec;z-index:1}footer{font-size:12px}input:invalid{border-color:#c55338}@media print{.balance,.switch,.actions,.plain,header,footer{display:none!important}.sum{background:white;color:black}.sum *{color:black!important}}
+</style><body>
+<header><b>simple all<span style="color:#dc654c">.</span><span class="badge">V2</span></b><button class="plain" onclick="document.querySelector('dialog').showModal()">계산 기준 ⓘ</button></header>
+<main id="app"></main><footer>얼마면 될까? · 심플올 · 체험용 가상 금액</footer>
+<dialog><h2>숫자의 뒷이야기</h2>
+<p>2026년 기준 예시를 섞은 가상 게임이에요. 실제 세액, 수급 자격, 대출 가능액은 기관에서 확인하세요. 금액은 만원 단위로 입력하고 원 단위에서 반올림해요. 새로고침하면 입력이 사라져요.</p>
+<b>소득과 양육</b><p>세금과 본인 부담 보험료는 입력한 정률을 두 급여에 각각 적용해요. 부모 지원은 증여세 등 정산 후 금액이에요. 월 생활비와 저축에서 배우자 실수령액과 월 지원금을 뺀 뒤 공제 전으로 환산한 본인 연봉을 표시해요. 일회성 지출은 제외해요.</p>
+<p>가정양육을 가정한 <a href="https://www.incheon.go.kr/earlychild/EC030106" target="_blank">부모급여</a>는 만 0세 100만·1세 50만원, <a href="https://www.mohw.go.kr/menu.es?mid=a10711030100" target="_blank">아동수당</a>은 만 9세 미만 지역별 예시예요. 연령은 선택한 시점에 고정해요. 별도 보육료와 중복 계산하지 않아요. <a href="https://www.sd.go.kr/main/contents.do?key=4447" target="_blank">첫만남이용권</a>은 이번 출생에 한해 첫째 200만·둘째부터 300만원 한도로 입력한 사용 가능 비용에서만 빼요.</p>
+<b>집과 대출</b><p>현실 모드는 <a href="https://www.fsc.go.kr/no010101/85432" target="_blank">금융위원회 대책</a>을 참고한 게임 규칙이에요. 매매에만 집값의 40%, 가격별 6억·4억·2억, 합산 세전 급여의 40% 이내 원리금과 최장 30년을 함께 적용해요. 지역·개인 특례와 스트레스 DSR은 미반영해요. 전월세 대출은 게임상 이자만 지급하고 만기 원금은 별도예요.</p>
+<p>매매와 차량 할부는 고정금리 원리금균등식이에요. 취득세·중개보수·보유세는 직접 수정하는 예산이에요. 계약 직후 순자산에는 집이나 보증금, 차량을 포함하고 대출과 기존 빚을 빼요. 시세 이벤트는 계약 이후 별도 표시해요.</p>
+<button class="primary" onclick="this.closest('dialog').close()">확인</button></dialog>
 <script>
-const app=document.querySelector('#app'), fmt=n=>Math.round(n).toLocaleString('ko-KR'), won=n=>fmt(n)+'원', man=n=>fmt(n)+'만원';
-const qs=[
-['주거','어떤 집으로 돌아가고 싶나요?','월세나 대출 상환액으로 생각해 보세요.',['작은 역세권 원룸',60],['방 두 개와 볕 좋은 거실',150],['도심의 넓은 아파트',280],['강이 한눈에 보이는 집',450]],
-['고정비','매달 집을 유지하는 데 얼마를 쓸까요?','관리비, 수도·전기·가스, 통신비와 생활용품까지 포함해요.',['꼭 필요한 만큼',25],['냉난방도 편하게',45],['청소 서비스까지',85]],
-['교통','아침 8시, 어떻게 출발할까요?','차량 비용에는 할부금, 보험료, 주차비와 기름값을 포함해요.',['걸어서 동네로',3],['버스와 지하철',12],['내 차로 편하게',65],['드림카를 타고',160]],
-['식비','저녁 7시, 오늘은 뭘 먹을까요?','장보기부터 점심값과 커피까지 한 달 식비를 골라요.',['냉장고 속 재료로 집밥',45],['평일엔 집밥, 주말엔 외식',90],['먹고 싶은 건 바로 주문',150],['새로운 맛집을 찾아서',240]],
-['가족','가까운 사람들과 어떻게 나눌까요?','부모님 용돈, 자녀 교육비와 정기적인 가족 지원을 합쳐요.',['이번엔 따로 책정하지 않기',0],['한 달에 한 번 용돈',30],['교육비와 용돈 함께',120],['교육과 돌봄을 넉넉히',250]],
-['건강','나를 돌보는 시간도 필요해요.','병원비, 민간보험료와 운동 비용이에요.',['동네 산책과 기본 의료비',10],['꾸준히 다니는 운동 수업',35],['개인 레슨과 건강 관리',70]],
-['취미','토요일 오후가 비었어요.','옷이나 생활 소품을 사는 비용도 여기에 더해 주세요.',['도서관에서 책 읽기',5],['그림 수업과 소소한 쇼핑',30],['매주 공연과 전시 관람',75],['취미 장비도 아낌없이',160]],
-['여행','다음 휴가엔 어디로 떠날까요?','1년 여행 예산을 12개월로 나눠 매달 모아 둬요.',['올해는 집에서 쉬기',0],['가끔 가까운 바다로',15],['일 년에 두 번 해외로',50],['계절마다 먼 나라로',120]],
-['나눔','매달 응원하고 싶은 곳이 있나요?','정기 후원에 쓸 금액을 골라요.',['이번에는 건너뛰기',0],['작은 정기 후원',3],['관심 있는 단체에 나눔',10],['여러 곳에 꾸준히 후원',50]],
-['저축','미래의 나에게 얼마를 보낼까요?','생활비와 별도로 남기고 싶은 월 저축 목표예요.',['이번 달은 쉬어가기',0],['비상금 쌓기',50],['목돈 마련하기',150],['미래를 위해 넉넉히',300]],
-['이번 달만','금요일 밤, 휴대폰을 떨어뜨렸어요.','액정에 금이 갔어요. 이번 달 잔액에만 반영할게요.',['보호 필름을 붙이고 더 쓰기',1],['액정 수리 맡기기',25],['새 휴대폰으로 바꾸기',110]]];
-let dream,gross,tax,ins,answers,step,house,edit;
+'use strict';
+const app=document.querySelector('#app');
+const art='<canvas width="320" height="140" role="img" aria-label="노을 진 서울, 강 위를 달리는 전철"></canvas>';
+function show(html,n=0){app.innerHTML='<div class="scene">'+html+'</div>';draw(n);scrollTo(0,0)}
+const btn=(title,sub,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'"><span>'+title+'<small>'+sub+'</small></span><span class="arrow">→</span></button>';
 function draw(seed=0){
 const el=document.querySelector('canvas');if(!el)return;
 const c=el.getContext('2d'),r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},night=seed>8;
@@ -36,30 +35,183 @@ r(0,133,320,7,'#223e43');r(0,118,320,2,'#223e43');for(let x=0;x<320;x+=21)r(x,11
 for(let i=0;i<120;i++){let x=rand(70);r(i%2?x:314-x,105+rand(27)+x*.3,10,14,['#244b49','#335d50','#173e40'][rand(3)])}
 for(let [x,y] of [[135,31],[147,25],[159,33]]){r(x,y,3,1,'#405560');r(x+3,y+1,2,1,'#405560');r(x+5,y,3,1,'#405560')}
 }
-const art='<canvas width="320" height="140" role="img" aria-label="노을 진 서울, 강 위를 달리는 전철"></canvas>';
-function show(html,n=0){app.innerHTML='<div class="scene">'+html+'</div>';draw(n);scrollTo(0,0)}
-const btn=(title,sub,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'"><span>'+title+'<small>'+sub+'</small></span><span class="arrow">→</span></button>';
-function home(){show('<div class="hero"><div class="tag">LIFE SIMULATOR</div><h1>얼마면 될까?</h1><p>내가 꿈꾸는 하루를 한 달 내내 산다면.</p></div>'+art+'<div class="list">'+btn('월급으로 살아보기','세전 월 1,000만원이면 충분할까?','start(false)','primary')+btn('원하는 삶부터 고르기','내가 고른 일상에 필요한 연봉 알아보기','start(true)')+'</div>')}
-function start(d){dream=d;gross=1000;tax=16;ins=8;house=1;answers=[];step=0;edit=false;setup()}
-const back=fn=>'<button class="plain" onclick="'+fn+'">← 이전</button>';
-function setup(){show(back(answers.length===qs.length?'result()':'home()')+'<div class="tag">PROLOGUE</div><h2>'+(dream?'누구와 함께 살까요?':'오늘은 월급날이에요.')+'</h2><p>한 사람의 급여로 한 달을 살아봐요.</p><form onsubmit="begin(event)"><label>함께 생활하는 인원<select id="people">'+[1,2,3,4,5,6].map(i=>'<option '+(house==i?'selected':'')+' value="'+i+'">'+i+'인 가구</option>').join('')+'</select></label><small>식비와 고정비 예시가 인원에 따라 바뀌어요.</small>'+(dream?'':'<label>세전 월급 (만원)<input id="salary" required type="number" min="1" max="100000" value="'+gross+'"></label><div class="form">'+[300,500,1000,2000].map(n=>'<button style="flex:1;justify-content:center;padding:9px 3px" type="button" onclick="document.querySelector(\'#salary\').value='+n+'">'+fmt(n)+'</button>').join('')+'</div>')+'<div class="panel"><b>가상 공제율 설정</b><div class="row"><label>세금 (%)<input id="tax" type="number" min="0" max="60" step="0.1" required value="'+tax+'"></label><label>4대보험 (%)<input id="ins" type="number" min="0" max="30" step="0.1" required value="'+ins+'"></label></div><p style="margin-bottom:0;font-size:14px">체험용 가정값이에요. 실제 급여명세서에 맞게 바꿀 수 있어요.</p></div><button class="primary">'+(dream?'첫 장면으로':'급여명세서 열기')+' <span>→</span></button></form>')}
-function begin(e){e.preventDefault();let h=+document.querySelector('#people').value;if(h!==house)answers=[];house=h;tax=+document.querySelector('#tax').value;ins=+document.querySelector('#ins').value;if(!dream)gross=+document.querySelector('#salary').value;step=0;edit=answers.length===qs.length;if(dream)advance();else pay()}
-function net(g){return g*10000-Math.round(g*100*tax)-Math.round(g*100*ins)}
-const line=(a,b)=>'<div class="row line"><span>'+a+'</span><b>'+b+'</b></div>';
-function pay(){show(back('setup()')+'<div class="tag">PAYDAY</div><h2>통장에 들어온 돈은<br><span class="cash">'+won(net(gross))+'</span>이에요.</h2>'+art+'<div class="panel">'+line('세전 월급',won(gross*10000))+line('세금 '+tax+'%','−'+won(Math.round(gross*100*tax)))+line('4대보험 '+ins+'%','−'+won(Math.round(gross*100*ins)))+'<small>설정한 가상 공제율 기준</small></div>'+btn(edit?'결과 업데이트':'한 달 살아보기',house+'인 가구','advance()','primary'))}
-const total=n=>answers.slice(0,n).reduce((sum,a)=>sum+a[1],0);
-function advance(){if(edit||step===qs.length)result();else question()}
-function choose(i,v){answers[step]=i?[qs[step][i][0],v]:['직접 입력',v];step++;advance()}
-function prev(){if(edit)result();else if(step){step--;question()}else if(dream)setup();else pay()}
-function question(){
-let [name,title,desc,...opts]=qs[step],balance=(dream?0:net(gross))+(dream?1:-1)*total(edit?answers.length:step)*10000-(edit?(dream?1:-1)*answers[step][1]*10000:0),a=answers[step];
-show('<div class="balance"><div class="row">'+back('prev()')+'<small>'+name+' · '+(step+1)+' / '+qs.length+'</small></div><div class="bar"><div style="width:'+((step+1)/qs.length*100)+'%"></div></div><div class="row"><small>'+(edit?'이 항목 제외 · ':'')+(dream?'선택한 금액':'남은 금액')+'</small><b class="cash '+(balance<0?'bad':'')+'">'+won(balance)+'</b></div></div><h2>'+title+'</h2><p>'+desc+'</p><div class="list">'+opts.map(([t,n],i)=>{let v=Math.round(n*(1+(house-1)*(step===3?.65:step===1?.25:0)));return '<button class="'+(a?.[0]===t?'picked':'')+'" onclick="choose('+(i+3)+','+v+')">'+t+'<span class="cash">'+man(v)+'</span></button>'}).join('')+'</div><form class="form" onsubmit="event.preventDefault();choose(0,Number(this.elements.amount.value))"><input name="amount" aria-label="직접 입력 만원" type="number" min="0" max="100000" required placeholder="직접 입력" value="'+(a?.[0]==='직접 입력'?a[1]:'')+'"><span>만원</span><button>적용 →</button></form><small>'+(step===10?'일회성':'한 달 기준')+' · '+house+'인 가구 · 가상 비용</small>',step)}
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('ko-KR'), M=n=>{let v=Math.round(Math.abs(n)*10000),a=Math.floor(v/1e8),b=Math.floor(v%1e8/1e4),c=v%1e4;if(!v)return '0원';return (v&&n<0?'−':'')+(a?a+'억 ':'')+(b?fmt(b)+'만':'')+(c?fmt(c):'')+'원'},round=x=>Math.round(x*10000)/10000;
+const Q=[
+['관리비·통신','내 집인데 또 내라고요?','관리비, 수도광열비, 통신비와 생필품을 합쳐요.','숨만 쉬어도 자동이체는 일합니다.','필수만',25,'냉난방은 편하게',45,'가전 풀가동',75],
+['식비','밥은 먹고 다니냐고요?','온 가족 장보기와 평소 외식비예요. 커피는 따로 골라요.','밥은 먹었습니다. 통장이 굶고 있어요.','집밥 위주',40,'주말엔 외식',75,'배달 앱 단골',120,'미식 원정대',200],
+['커피','아침마다 운영체제를 켜야 합니다.','한 달 카페 예산이에요.','부팅 완료. 이제 메일이 보입니다.','물로 부팅',0,'믹스 커피',1,'저가 커피',5,'카페 출근 도장',15],
+['건강','헬스장에 기부하시겠습니까?','운동·민간보험·병원비를 합쳐요.','운동복은 이미 국가대표입니다.','산책과 기본 의료비',10,'등록만 하는 헬스장',20,'주 3회 수영',35,'개인 레슨',80],
+['가사','바닥에 머리카락이 또 자랐어요.','월 청소·세탁 서비스 비용이에요.','청소는 해도 티가 안 나고 안 하면 바로 티가 납니다.','직접 한다',0,'세탁만 맡긴다',8,'주 1회 도우미',32,'주 3회 도우미',95],
+['구독','보는 건 하나인데 결제는 다섯 개.','영상·음악·앱 정기결제 합계예요.','다음 화는 자동 재생, 결제는 자동 연장.','광고와 공존',0,'딱 하나만',2,'친구 추천은 다 본다',6,'모든 플랫폼의 주주 기분',13],
+['취미','토요일 오후, 드디어 내 시간!','쇼핑과 여행은 별도예요.','주말은 이틀인데 하고 싶은 건 일주일치.','도서관 명예 주민',0,'일요일 그림 수업',20,'공연장 1열',55,'골프장 출근',120],
+['쇼핑','옷장은 꽉 찼는데 입을 게 없어요.','옷과 소품, 미용에 쓸 돈이에요.','분명 작년에도 같은 계절이 있었는데요.','있는 옷 재발견',3,'필요할 때만',20,'매달 작은 사치',65,'백화점 주차 무료의 꿈',220],
+['여행','여권이 심심하다고 합니다.','가족 전체의 연간 휴가비를 열두 달로 나눈 적립금이에요.','돌아오자마자 다음 휴가를 검색합니다.','거실에서 안방까지',0,'국내 방방곡곡',12,'연 두 번 해외로',45,'계절마다 출국',105],
+['가족 지원','부모님이 용돈은 됐다고 하십니다.','부모님 용돈과 친지 지원만 포함해요.','가족 단톡방에 꽃 사진이 올라왔습니다.','통화와 방문으로',0,'몰래 계좌이체',30,'생활비 보태기',70,'여행까지 넉넉히',150],
+['나눔','누군가의 하루에 보탤까요?','한 달 정기 후원액이에요.','누군가를 생각하는 데에도 시간을 내셨네요.','이번엔 건너뛰기',0,'작은 응원',3,'정기 후원',10,'통 큰 후원',50],
+['저축','미래의 내가 메시지를 보냈습니다.','매월 따로 남겨둘 돈이에요.','미래의 내가 이 선택을 기억합니다.','읽고 답장 안 하기',0,'비상금부터',50,'목돈 마련',150,'경제적 자유 도전',350]];
+const bonus=[
+['청첩장이 왔습니다','마음만 보낸다',0,'축하하러 간다',10,'절친의 의리',30],
+['무료배송까지 3천원','그냥 배송비',.3,'2만 7천원 더 담기',2.7],
+['출근길 5분만 더 잔 결과','전력 질주',0,'택시 호출',2.5],
+['갑자기 앞머리를 자르고 싶다','내 손을 믿는다',0,'전문가에게 맡긴다',3],
+['우산이 없는데 폭우가 옵니다','처마 밑에서 명상',0,'편의점 우산',.8,'택시',2],
+['중고 거래 앱에 드디어 떴다','하트만 누르기',0,'직거래 약속 잡기',12],
+['엘리베이터에서 치킨 냄새가 납니다','침만 삼킨다',0,'한 마리 주문',2.6],
+['오랜 친구가 서울에 왔어요','공원 산책',0,'밥은 내가 쏜다',8],
+['최애가 내한합니다','창밖에서 응원',0,'공연 예매',17,'VIP석',35],
+['한정판 운동화 당첨! 살 권리를 얻었다','권리 포기',0,'권리 행사',23],
+['갑자기 효도하고 싶어진 오후','영상통화',0,'여행 보내드리기',180],
+['아무것도 하기 싫은 금요일','이불 속으로',0,'호캉스',32],
+['내 생일 선물은 내가 제일 잘 알아요','케이크 한 조각',.8,'새 이어폰',26,'명품 가방',380],
+['사무실 간식 담당이 됐어요','개인 컵에 보리차',0,'붕어빵 봉지째',2],
+['휴대폰 액정에 거미줄이 생겼어요','필름으로 버티기',1,'액정 수리',25,'최신폰',110],
+['목요일 밤 갑자기 베이킹에 입문합니다','레시피만 저장',0,'도구 풀세트',22],
+['인생 사진 3만 장, 용량 초과','스크린샷 대청소',0,'외장 저장장치',12],
+['눈 뜨니 연휴 첫날입니다','동네 산책',0,'즉흥 기차 여행',15],
+['집에 초록이 부족합니다','대파 수경재배',.3,'반려 식물 입양',6],
+['친구가 골프 한번 쳐보자는데','공원에서 걷기',0,'스크린 골프',4,'필드 데뷔',35],
+['안 쓰는 물건을 팔았습니다','무료 나눔',0,'판매 대금 받기',-8],
+['한 번뿐인 동창회가 올해 세 번째','다음 기회에',0,'참석한다',7],
+['아이가 악기를 배우고 싶대요','학교에서 빌리기',0,'중고 악기',30,'새 악기',150],
+['방학 캠프 안내장이 왔어요','도서관 프로그램',0,'스포츠 캠프',50,'영어 캠프',300],
+['아이가 심심하대요','보드게임 한 판',0,'온 가족 놀이공원',25],
+['사이즈가 또 바뀌었습니다','물려받기',0,'새 운동화',9],
+['차에 긁힌 자국을 발견했습니다','추억으로 남기기',0,'수리하기',45],
+['집들이 하자고 연락이 옵니다','랜선 집들이',0,'거하게 한 상',30]];
+const events=[['치과에서 사진을 보여주기 시작했습니다.',85],['세탁기가 명예퇴직했습니다.',120],['성과급 입금! 회사가 살짝 좋아졌어요.',-150],['연말정산 환급. 내 돈인데 반갑네요.',-45],['잊었던 보증금이 돌아왔습니다.',-5],['신발 밑창이 먼저 퇴근했습니다.',8],['회사 경품 당첨! 상품권을 생활비로 씁니다.',-10],['노트북에 커피를 먹였습니다.',65],['안경이 엉덩이 아래 있었습니다.',15],['배관이 분수쇼를 시작했습니다.',30],['서랍 속 비상금 발견!',-3],['냉장고가 상온 보관함이 됐습니다.',95],['경조사 세 건이 줄지어 도착했습니다.',30],['오래전 빌려준 돈이 돌아왔습니다.',-20],['여행 가방 바퀴가 혼자 떠났습니다.',7],['동네 행사에서 장려상을 받았습니다.',-5],['보일러가 여름을 선언했습니다.',46],['옷 주머니에서 오만원권 발견!',-5],['카드 포인트를 현금으로 바꿨습니다.',-2],['의자가 무너졌습니다. 자존심도요.',12],['친구 이사를 돕고 사례비를 받았습니다.',-10],['치료비 보험금이 들어왔습니다.',-18],['수도꼭지에서 앙코르 공연이 시작됐어요.',9],['공모전에서 소소한 상금을 탔습니다.',-30],['중고 책이 드디어 팔렸습니다.',-4],['전등이 단체로 사직했습니다.',6],['방충망이 모기를 초대했습니다.',11],['휴대폰 충전기가 사라졌습니다.',3],['안 쓰는 카메라를 팔았습니다.',-35],['편의점 이벤트에 당첨됐습니다.',-1]];
+const subjects=['영어','수학','국어·논술','과학','피아노','태권도','수영','미술','코딩','학습지','개인과외','영어유치원','대학 등록금 적립'],fees=[35,35,20,20,15,15,18,15,20,12,60,180,75];
+let backup,s,k,editing,deck,ev,historyStack;
+const sum=a=>a.reduce((x,y)=>x+y,0),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function home(){show('<div class="hero"><span class="tag">SEOUL   /   LIFE SIMULATOR</span><h1>얼마면 될까?</h1><p>월 천만원을 벌어도 월급날이 기다려질까?</p></div>'+art+'<div class="list home">'+btn('월급으로 살아보기','집도 사고 아이도 키우고… 내 돈은?','start(0)','primary')+btn('원하는 삶부터 고르기','일단 고르세요. 연봉은 나중에 봅시다.','start(1)')+'</div><footer>약 5분　·　회원가입 없이　·　매번 다른 사건</footer>')}
+function start(d){s={d,w:1000,tax:16,ins:8,cash:30000,gift:0,debt:0,repay:0,partner:0,other:0,num:0,baby:0,region:10,local:0,birth:580,usable:230,leave:100,leave2:100,kind:1,price:3000,rent:150,own:3000,rate:4.2,term:30,free:0,acq:0,broker:0,move:0,furn:0,yearTax:0,car:0,down:0,auto:0,run:12,ar:5,at:5,answers:{},picks:{},fee:{},ages:{},cost:{},extra:{},shock:0};deck=shuffle(bonus.map((_,i)=>i));ev=shuffle(events);editing=false;historyStack=[];k=null;go('family')}
+const pay=(p,r,y)=>p<=0?0:round(r?p*(r/1200)/(1-(1+r/1200)**(-12*y)):p/(12*y));
+const kids=()=>s.num+s.baby,age=i=>i===s.num?0:s.ages[i]??8;
+function base(a){return a<1?40:a<3?35:a<7?30:a<13?25:a<19?40:55}
+const allowed=(i,j)=>j===11?age(i)>=3&&age(i)<7:j===12?age(i)>=18:age(i)>=3;
+function edu(i){return sum(fees.map((f,j)=>allowed(i,j)&&s.picks[i+'_'+j]?s.fee[i+'_'+j]??f:0))+(s.extra[i]||0)}
+function calc(){
+let b=s.partner? s.other*s.leave2/100:0,w=s.d?0:s.w*s.leave/100,z=1-(s.tax+s.ins)/100,net=round(w*z)+round(b*z),grant=0,child=0,study=0;
+for(let i=0;i<kids();i++){let a=age(i);grant+=(a<9?s.region:0)+(a<1?100:a<2?50:0);child+=s.cost[i]??base(a);study+=edu(i)}
+let voucher=s.baby?Math.min(s.num?300:200,s.birth,s.usable):0,delivery=s.baby?s.birth-voucher-s.local:0;
+let buy=s.kind===3,price=s.kind?s.price:0,own=Math.min(price,s.own),loan=price-own,mp=buy?pay(loan,s.rate,s.term):round(loan*s.rate/1200),car=s.car?s.auto:0,down=Math.min(car,s.down),cp=pay(car-down,s.ar,s.at),rent=s.kind===1?s.rent:0,fees0=s.move+s.furn+(s.kind?s.broker:0)+(buy?s.acq:0),liquid=s.cash+s.gift-own-down-fees0-delivery,wealth=liquid+price+car-loan-(car-down)-s.debt;
+let limit=Math.min(price*.4,price<=150000?60000:price<=250000?40000:20000),debtpay=mp+cp+s.repay,dsr=w+b?100*debtpay/(w+b):debtpay?Infinity:0;
+let homeCost=mp+rent+(buy?s.yearTax/12:0),v=Array.from({length:12},(_,i)=>s.answers['q'+i]?.v??0),save=v.pop(),life=round(homeCost+s.run+cp+s.repay+study+child+sum(v)),need=round(life+save-grant),target=Math.ceil(Math.max(0,need-round(b*z))/z-1e-7),left=round(net-need);
+let one=sum(Object.entries(s.answers).filter(([id])=>!id.startsWith('q')).map(([,a])=>a.v)),annual=target*12;
+return {w,b,z,net,grant,child,study,voucher,delivery,buy,price,own,loan,mp,car,down,cp,fees0,liquid,wealth,limit,debtpay,dsr,homeCost,v,save,life,need,target,left,one,annual}}
+const row=(a,b)=>'<div class="row line"><span>'+a+'</span><b>'+b+'</b></div>',panel=a=>'<div class="panel">'+a+'</div>',note=a=>'<div class="note">'+a+'</div>',joke=a=>'<div class="joke">'+a+'</div>',fields=a=>'<div class="fields">'+a+'</div>',title=(a,b='')=>'<h2>'+a+'</h2><p>'+b+'</p>';
+function val(id){let [a,b]=id.split(':');return b?s[a][b]:s[a]}
+function put(id,n){let [a,b]=id.split(':');if(b)s[a][b]=n;else s[a]=n}
+function input(id,t,def=0,max=10000000,step=1,min=0){return '<label>'+t+'<input type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="'+step+'" data-key="'+id+'" required value="'+(val(id)??def)+'"></label>'}
+function select(id,t,opts){return '<label>'+t+'<select data-key="'+id+'">'+opts.map((o,i)=>{let [x,n]=Array.isArray(o)?o:[o,i];return '<option value="'+n+'" '+(val(id)===n?'selected':'')+'>'+x+'</option>'}).join('')+'</select></label>'}
+const chips=(id,arr)=>'<div class="chips">'+arr.map(x=>'<button onclick="put(\''+id+'\','+x+');render(true)">'+M(x)+'</button>').join('')+'</div>';
+const act=(t,fn,cl='primary')=>'<button class="'+cl+'" onclick="'+fn+'">'+t+'<span>→</span></button>';
+const options=(arr,fn)=>'<div class="list">'+arr.map(([t,x],i)=>act(t,fn+'('+i+')',x?'picked':'')).join('')+'</div>';
+function places(){return ['부모님 댁','원룸 월세','수도권 월세','서울 월세','고급 월세','수도권 전세','서울 전세','지방 매매','수도권 매매','서울 매매','서울 인기 지역','서울 상급지','한강뷰','펜트하우스'].map((n,i)=>[n,i===0?0:i<=4?1:i<=6?2:3,[0,500,3000,10000,20000,30000,70000,30000,60000,100000,150000,200000,300000,600000][i],[0,60,150,300,500][i]||0])}
+function house(i){let [name,kind,price,rent]=places()[i];Object.assign(s,{name,kind,price,rent,own:Math.min(price,Math.max(0,Math.floor(s.cash+s.gift-calc().delivery))),acq:kind===3?Math.round(price*.03):0,broker:Math.round(price*.004),move:kind?200:0,furn:0,yearTax:kind===3?Math.round(price*.001):0});s.own=Math.max(0,Math.min(price,Math.floor(s.cash+s.gift-calc().delivery-s.move-s.acq-s.broker-(editing?calc().down:0))));go('mort')}
+function vehicle(i){Object.assign(s,{car:i,auto:[0,0,3500,5500,9000,18000][i],down:[0,0,1000,1500,3000,5000][i],run:[12,35,35,45,60,95][i]});go('auto')}
+function go(id,remember=true){if(remember&&k&&k!=='end')historyStack.push(k);k=id;if(!editing&&order().includes(k)){for(let x of order().slice(order().indexOf(k)+1))delete s.answers[x]}render()}
+function previous(){if(editing&&!historyStack.length){s=JSON.parse(backup);go('end',false);return}if(historyStack.length){k=historyStack.pop();render()}else home()}
+function edit(id){backup=JSON.stringify(s);editing=true;s.comment='';historyStack=[];go(id,false)}
+const nextChild=i=>i<kids()?'child'+i:'house';
+function next(){
+if(!valid())return;
+if(k==='family'){if(s.baby){delete s.cost[s.num];delete s.extra[s.num]}s.answers={};s.comment='';s.kind=0;s.car=0;s.run=0;s.move=s.furn=0;if(!kids()){s.leave=s.leave2=100}if(!s.partner)s.leave2=100;return go('money')}
+if(k==='money'){s.answers={};return go('pay')}
+if(k==='pay')return go(s.baby?'birth':nextChild(0))
+if(k==='birth')return go(nextChild(0))
+if(k.startsWith('child')){let i=+k.slice(5);return go(editing&&!s.replay?'end':nextChild(i+1))}
+if(k==='mort'||k==='auto'){if(blocked())return;if(k==='auto'&&!editing)ev=eventPool();return go(k==='mort'?(editing&&!s.replay?'end':'car'):(editing&&!s.replay?'end':'q0'))}
+if(order().includes(k)){if(editing&&!s.replay)return go('end');let list=order();go(list[list.indexOf(k)+1]||'end')}
+}
+function valid(){for(let el of app.querySelectorAll('input[data-key]'))if(!el.reportValidity())return false;return true}
+function blocked(){let c=calc();if(s.free)return false;return c.liquid+(k==='mort'&&(!editing||s.replay)?c.down:0)<-.00001||c.buy&&c.loan>0&&(c.loan>c.limit||s.term>30||!s.d&&c.mp+s.repay+((k==='mort'&&(!editing||s.replay))?0:c.cp)>(c.w+c.b)*.4+.00001)}
+function order(){return 'q0 q1 e0 q2 q3 e1 q4 e2 q5 q6 e3 q7 e4 q8 e5 q9 e6 q10 q11 e7 wind luck'.split(' ')}
+function incident(id){let a=deck.filter(i=>i<22||i<26&&Array.from({length:kids()},(_,j)=>age(j)).some(x=>x>=5)||i===26&&s.car>1||i===27&&s.kind).slice(0,8);return bonus[a[+id.slice(1)]]}
+function eventPool(){
+let a=[...events];
+if(kids())a.push(['안경이 실종됐어요. 이번 달 두 번째입니다.',15],['성장 급등기! 옷장이 한꺼번에 작아졌습니다.',20]);
+if(Array.from({length:kids()},(_,i)=>age(i)).some(x=>x>=7))a.push(['치아 교정 시작. 미소에 투자합니다.',500],['방학 특강 안내장을 열어버렸습니다.',80],['장학금을 받았어요. 학원비에 처음으로 플러스!',-100]);
+if(s.car>=2)a.push(['정비사님이 고개를 갸웃하셨습니다.',78]);
+if(s.kind===3)a.push(['천장에서 물이 샙니다. 실내 폭포는 옵션에 없었는데요.',300]);
+return shuffle(a)}
+function qdata(id){if(id.startsWith('q')){let i=+id.slice(1),[label,t,d,j,...os]=Q[i],p=s.partner+kids();return [label,t,d,j,os.map((x,a)=>a%2?Math.round(x*(1+p*({0:.2,1:.6,8:.65}[i]||0))):x)]}
+if(id==='wind'||id==='luck'){let [t,v]=ev[id==='wind'?0:1];return ['랜덤 사건',t,'이번 달에만 생긴 일입니다.',v>0?'결제 완료. 눈물은 무이자입니다.':'행운이 계좌번호를 알고 있습니다.',[v>0?'울면서 결제하기':'감사합니다. 또 주세요.',v]]}
+let [t,...o]=incident(id);return ['돌발 선택',t,'이번 한 번만 정산해요.','이것도 인생입니다.',o]}
+function pick(i){let [,t,,j,o]=qdata(k),v=i<0?Number(document.querySelector('#custom').value):o[i+1];if(i<0&&!document.querySelector('#custom').reportValidity())return;
+s.answers[k]={t,n:i<0?'직접 입력':o[i],v};s.comment=k.startsWith('q')?(v===0?'이번 항목은 0원. 통장이 기립박수를 칩니다.':j):v===0?'지갑 방어 성공. 손가락이 큰일을 했습니다.':j;next()}
+function childPage(i){let a=age(i),str=title((i+1)+'번째 자녀 · '+(a<3?'기저귀 부서':a<7?'장난감 전성기':a<13?'초등 생활':a<16?'중학생':a<19?'고등학생':'대학·성인기'),'학원비는 물려줄 수 없습니다.');
+if(i<s.num)str+=input('ages:'+i,'만 나이 · 0~25세',8,25);
+str+=input('cost:'+i,'월 돌봄·의류·용돈 등 (식비·교육비 제외)',base(a))+panel(row('부모급여 · 가정양육',M(a<1?100:a<2?50:0))+row('아동수당',M(a<9?s.region:0)));
+if(a>=3)str+='<b>어떤 수업을 들을까요?</b><div class="checks">'+subjects.map((t,j)=>{let key=i+'_'+j;return allowed(i,j)?'<label><input type="checkbox" data-check="'+key+'" '+(s.picks[key]?'checked':'')+'>'+t+' '+(s.fee[key]??fees[j])+'만</label>':''}).join('')+'</div>'+fields(fees.map((f,j)=>allowed(i,j)&&s.picks[i+'_'+j]?input('fee:'+i+'_'+j,subjects[j]+' 월 비용',f):'').join(''));
+return str+input('extra:'+i,'그 밖의 월 교육비')+'<small>나이를 바꾸면 이 아이의 비용과 수업 선택을 초기화해요.</small>'}
+function render(keep=false){
+let y=scrollY,h='',caption='',nextText='다음 장면',c=calc();
+if(k==='end'){let pos=scrollY;editing=false;s.replay=false;result();if(keep)scrollTo(0,pos);return}
+if(k==='family'){caption='01 / HOUSEHOLD';h=title('오늘부터 몇 명이 살까요?','주민등록등본은 필요 없습니다.')+select('partner','함께 사는 어른',['나 혼자','배우자와 함께'])+select('num','이미 함께 사는 자녀',[0,1,2,3,4,5,6].map(x=>[x+'명',x]))+select('baby','이번 달, 새 식구가 태어난다면?',['지금 그대로','아이 한 명 추가'])+(kids()?select('region','아동수당 지역 예시 · 월',['수도권 10만','비수도권 10.5만','인구감소 우대 11만','특별 12만','특별 + 지역화폐 13만'].map((x,i)=>[x,[10,10.5,11,12,13][i]]))+joke(kids()>=2?'장난감은 물려줘도 학원비는 인원수대로.':'아이 한 명, 세탁물은 세 배.'):'')+select('free','게임 규칙',['현실 모드 · 매매 한도와 현금 확인','판타지 모드 · 한도 초과와 마이너스 허용'])+note('주택 매매는 규제지역을 가정한 간이 게임 규칙이에요. 실제 대출 심사와 달라요.')}
+else if(k==='money'){caption='02 / PAYDAY';h=title(s.d?'월급은 마지막에 공개합니다.':'월급의 주인을 찾습니다.','금액은 만원 단위예요. 부모님 확장팩은 선택 사항입니다.')+(s.d?'':input('w','내 세전 월급')+chips('w',[300,500,700,1000,2000]))+(s.partner?input('other','배우자 세전 월급 · 외벌이는 0'):'')+fields(input('tax','가상 세금 (%)',16,60,.1)+input('ins','가상 4대보험 (%)',8,30,.1))+input('cash','현재 현금성 자산')+chips('cash',[0,5000,10000,30000,50000,100000,200000])+input('gift','부모님 지원 · 세후 실수령액')+chips('gift',[0,5000,10000,30000,100000])+fields(input('debt','기존 빚 잔액')+input('repay','기존 월 원리금'))+(kids()?select('leave','내 육아 근무 설정 · 급여 가정',[['유지',100],['단축 70%',70],['휴직 50%',50],...(s.d?[]:[['무급',0]])])+(s.partner?select('leave2','배우자 근무 설정',[['유지',100],['단축 70%',70],['휴직 50%',50],['무급',0]]):''):'');nextText='급여명세서 열기'}
+else if(k==='pay'){caption='PAYDAY';h=title(s.d?'내 월급은 얼마여야 할까요?':'아직 아무것도 안 샀는데…')+'<div class="smallart">'+art+'</div>'+panel((s.d?'':row('근무 조정 후 본인 급여',M(c.w)))+(s.partner?row('배우자 급여',M(c.b)):'')+row('가상 세금',M(-(c.w+c.b)*s.tax/100))+row('가상 보험료',M(-(c.w+c.b)*s.ins/100))+row(s.d?'배우자 실수령액':'가구 실수령액',M(c.net))+row('가용 자금',M(s.cash+s.gift)))+joke(s.d?'취향을 먼저 고르고 나중에 연봉을 맞춰 봐요.':'월급님이 통장에 잠시 들르셨습니다.')}
+else if(k==='birth'){caption='NEW PLAYER';h=title('축하합니다. 새 플레이어 입장!','수면 시간이 로그아웃했습니다.')+input('birth','조리원·유모차·카시트·용품 총비용')+input('usable','그중 이용권을 쓸 수 있는 금액')+input('local','추가 지역 지원금 · 이번 달 수령액')+note('첫만남이용권은 현금으로 더하지 않고 사용 가능한 비용에서만 빼요. 부모급여와 아동수당은 다음 장면에서 확인해요.')}
+else if(k.startsWith('child')){caption='EDUCATION';h=childPage(+k.slice(5))}
+else if(k==='house'){caption='HOME';nextText='';h=title('일단 인간은 누울 곳이 필요합니다.',kids()?'식구가 늘면 방도 늘려야 할까요?':'한강은 무료지만 한강뷰는 유료입니다.')+options(places().map(([n,m,p,r])=>[n+' · '+(m===1?'월 '+M(r):M(p)),n===s.name]),'house')}
+else if(k==='mort'){caption='HOUSING';let b=c.buy;h=title(s.name,'은행과의 동거 조건을 정하세요.')+(s.kind?input('price',b?'매매가':'보증금')+(b?chips('price',[100000,150000,200000,300000]):'')+input('own','투입할 자기자금 · 집값 이내')+(s.kind===1?input('rent','월세'):'')+fields(input('rate','연 이율 (%)',4.2,30,.1)+(b?select('term','원리금균등 기간',[10,20,30,40].map(n=>[n+'년',n])):''))+note(b?'매매가 변경 시 취득세 등은 아래 예시 예산을 직접 조정하세요.':'보증금에서 자기자금을 뺀 차액에는 이자만 부과해요.'):'')+fields((b?input('acq','취득 관련 세금')+input('yearTax','연간 보유세'):'')+(s.kind?input('broker','중개보수'):'')+input('move','이사비')+input('furn','인테리어·가전'))+select('free','게임 규칙',['현실 모드','판타지 모드']);nextText='계약서에 사인하기'}
+else if(k==='car'){caption='MOBILITY';nextText='';h=title('바퀴는 몇 개가 좋을까요?',kids()>=2?'카시트를 설치하고도 짐이 들어갈까요?':'내 차냐, 기사님이 있는 45인승이냐.')+options(['대중교통','택시 애호가','국산차 3,500만','패밀리카 5,500만','수입차 9,000만','스포츠카 1억 8천만'].map((t,i)=>[t,s.car===i]),'vehicle')}
+else if(k==='auto'){caption='MOBILITY';h=title('이동에도 돈이 움직입니다.')+(s.car>1?fields(input('auto','차량 가격 · 세금 포함')+input('down','선납금')+input('ar','할부 연 이율 (%)',5,30,.1)+input('at','할부 기간 (년)',5,10,1,1)):'')+input('run','월 교통비 · 유류비·주차비·보험 포함, 할부 제외')+select('free','게임 규칙',['현실 모드','판타지 모드'])}
+else{let [n,t,d,j,o]=qdata(k);caption=n+' · '+(order().indexOf(k)+1)+' / '+order().length;nextText='';h=(s.comment&&!editing?joke(s.comment):'')+title(t,d)+'<div class="list">'+o.map((x,i)=>i%2?'':'<button class="'+(s.answers[k]?.n===x?'picked':'')+'" onclick="pick('+i+')">'+x+'<span class="cash">'+(o[i+1]<0?'+':'')+M(Math.abs(o[i+1]))+'</span></button>').join('')+'</div>'+(k.startsWith('q')?'<div class="form"><input id="custom" aria-label="직접 입력" type="number" min="0" max="100000" step="0.1" required placeholder="직접 입력 (만원)"><button onclick="pick(-1)">적용 →</button></div>':'')}
+let idx=['family','money','pay','birth',...Array.from({length:kids()},(_,i)=>'child'+i),'house','mort','car','auto',...order()].indexOf(k);
+show('<div class="balance"><div class="row"><button class="plain" onclick="previous()">← 이전</button><span id="live"></span><button class="plain" onclick="if(confirm(\'처음부터 새로 시작할까요?\')) home()">처음</button></div><div class="bar"><div style="width:'+((idx+1)/(30+kids())*100)+'%"></div></div></div><span class="tag">'+caption+'</span>'+h+'<div id="preview"></div>'+(nextText?'<div class="switch">'+act(nextText,'next()')+'</div>':'')+'<small>금액 단위 · 만원　/　시뮬레이션용 예시</small>',idx);
+refresh();if(keep)scrollTo(0,y)}
+function refresh(){
+let c=calc(),h='',n=k.startsWith('child')?+k.slice(5):-1;
+let live=document.querySelector('#live');if(!live)return;
+let cur=s.answers[k]?.v||0,delta=c.left-c.one+cur;
+live.innerHTML=['family','money','pay'].includes(k)?'가구 '+(1+s.partner+kids())+'명':s.d?'월 필요액 <b>'+M(Math.max(0,c.need-(k.startsWith('q')?cur:0)))+'</b>':'월 잔액 <b class="'+(delta<0?'bad':'cash')+'">'+M(delta)+'</b>';
+if(k==='birth')h=panel(row('첫만남이용권 사용',M(c.voucher))+row('이번 출산 순비용',M(c.delivery)))+joke('축하 메시지에 이어 카드 승인 문자가 도착했습니다.')
+if(n>=0)h=panel(row('이 아이의 월 교육비',M(edu(n)))+row('가구 월 양육·교육비',M(c.child+c.study))+row('가구 월 지원 합계',M(c.grant))+row('월 양육·교육 순부담',M(c.child+c.study-c.grant)))+joke(edu(n)>80?'학원가 경제 활성화에 기여하고 있습니다.':edu(n)?'아이의 일정이 대표이사보다 바빠집니다.':'집에서 배운다면 시간으로 결제합니다.')
+if(k==='mort'||k==='auto'){
+let amt=c.liquid+(k==='mort'&&(!editing||s.replay)?c.down:0);
+h=panel((k==='mort'?row('필요 대출',M(c.loan))+row('주거 초기비용 · 자기자금 별도',M(c.fees0))+row('월 주거비 · 관리비 제외',M(c.homeCost))+(c.buy?row('월 원리금',M(c.mp))+row('총 이자 약',M(Math.max(0,c.mp*12*s.term-c.loan)))+row('게임상 LTV·가격 한도',M(c.limit)):''):row('월 차량 할부금',M(c.cp))+row('월 이동비 합계',M(c.cp+s.run)))+row('현재 계약 후 현금',M(amt))+(c.buy&&c.loan?row('월 상환액 기준 필요 세전 가구소득',M((c.mp+s.repay+(k==='auto'||editing&&!s.replay?c.cp:0))/.4)):''));
+if(blocked())h+=note((amt<0?'계약 자금이 '+M(-amt)+' 부족해요. ':'')+(c.buy&&c.loan>c.limit?'주택 대출이 게임 한도를 넘어요. ':'')+(c.buy&&c.loan&&s.term>30?'기간을 30년 이내로 줄여 주세요. ':'')+(!s.d&&c.buy&&c.loan&&c.debtpay>(c.w+c.b)*.4?'월 상환액이 세전 급여의 40%를 넘어요. ':'')+'금액을 조정하거나 판타지 모드로 바꿔 보세요.');
+else if(s.d&&c.buy&&c.loan)h+=note('소득은 결과에서 역산해요. 원리금 조건에 필요한 연봉도 따로 표시해요.');
+else if(amt<0)h+=note('판타지 모드예요. 초기 부족분은 별도 이자 없이 음수로 남겨요.')
+document.querySelector('.switch button').disabled=blocked()
+}
+document.querySelector('#preview').innerHTML=h}
+app.addEventListener('input',e=>{let el=e.target,id=el.dataset.key;if(el.tagName!=='INPUT'||!id||!el.validity.valid)return;put(id,+el.value);refresh()})
+app.addEventListener('change',e=>{let el=e.target,id=el.dataset.key;if(el.dataset.check){s.picks[el.dataset.check]=el.checked;render(true);return}if(!id||!el.validity.valid)return;
+put(id,+el.value);if(id.startsWith('ages:')){let i=id.split(':')[1];delete s.cost[i];delete s.extra[i];fees.forEach((_,j)=>{delete s.picks[i+'_'+j];delete s.fee[i+'_'+j]})}
+if(el.tagName==='SELECT'||id.startsWith('ages:'))render(true);else refresh()})
+function ending(c){
+let v=c.v;
+if(c.liquid<0)return ['무담보 상상력 대주주','시작 자금부터 상상으로 메웠습니다.']
+if(!s.d&&c.net+c.grant===0)return ['광합성 연구원','햇빛은 다행히 무료입니다.']
+if(!s.d&&c.left<0&&c.buy)return ['집 있는 빈털터리','거실은 넓은데 생활비가 발 디딜 틈이 없어요.']
+if(c.study>=150)return ['사교육 산업의 큰손','아이의 시간표를 보니 일단 운전기사가 필요합니다.']
+if(kids()>=3)return ['가족 물류센터장','운행표를 짜다가 내 일정이 사라졌어요.']
+if(c.study===0&&kids())return ['우리 집 교육 연구소장','학원비 대신 시간이 결제될지도 몰라요.']
+if(!s.d&&c.left<0)return ['소득보다 큰 자아형','월급과 취향이 서로 다른 회사를 다녀요.']
+if(c.mp>c.life*.45)return ['은행의 정기 후원자','집들이에 은행도 불러야 할 것 같아요.']
+if(c.save>c.life)return ['통장 사육사','숫자가 자라는 걸 보며 마음의 평화를 얻습니다.']
+if(v[8]>=80)return ['지구 방랑자','집은 여행 가방을 다시 싸는 곳입니다.']
+if(v[7]>100)return ['숨 쉬는 소비요정','배송 기사님과 가장 자주 만납니다.']
+if(v[1]>=120)return ['한 끼에 진심인 사람','다음 끼니를 위해 이번 끼니를 잘 먹습니다.']
+if(s.car>=4)return ['도로 위의 회장님','주차할 때까지는 성공한 인생입니다.']
+if(v[6]>=55)return ['주말의 예술감독','평일은 주말의 제작비를 버는 시간입니다.']
+if(c.life<180)return ['자본주의 속 자연인','통장과 마음이 동시에 고요합니다.']
+return ['소소한 낭만 수집가','당신이 지키고 싶은 평범한 하루에도 가격표가 있네요.']}
 function result(){
-edit=true;let need=total(10),g=Math.ceil(need*100/(100-tax-ins));while(g>0&&net(g-1)>=need*10000)g--;while(net(g)<need*10000)g++;
-let rest=net(gross)-need*10000,once=answers[10][1],idx=answers.slice(0,9).reduce((m,a,i)=>a[1]>answers[m][1]?i:m,0);
-let heading=dream?'필요한 세전 연봉':rest<0?'매달 부족한 돈':'저축하고 매달 남는 돈',value=dream?man(g*12):won(Math.abs(rest));
-window.report='얼마면 될까? · '+house+'인 가구\n월 생활비 '+man(total(9))+' · 저축 '+man(answers[9][1])+'\n'+heading+' '+value+'\n가상 공제율 '+(tax+ins).toFixed(1)+'% 적용 · 돌발 지출 제외';
-show('<div class="tag">MY MONTH · '+house+'인 가구</div><h2>'+heading+'<br><span class="cash '+(!dream&&rest<0?'bad':'')+'">'+value+'</span></h2>'+(total(9)?'<p>가장 큰 생활비는 '+qs[idx][0]+'예요. 매달 '+man(answers[idx][1])+', 1년이면 '+man(answers[idx][1]*12)+'이에요.</p>':'')+art+'<div class="panel">'+(dream?'':line('가상 실수령액',won(net(gross))))+line('월 생활비',man(total(9)))+line('월 저축 목표',man(answers[9][1]))+line('필요한 세후 월급',man(need))+line('필요한 세전 월급',man(g))+line('필요한 세전 연봉',man(g*12))+'<small>세금 '+tax+'% · 4대보험 '+ins+'% 가정 · 돌발 지출 제외</small></div><h3>휴대폰이 깨진 이번 달은?</h3><p>'+man(once)+'을 추가로 써서 '+(dream?'세후 '+man(need+once)+'이 필요해요.':won(Math.abs(rest-once*10000))+(rest<once*10000?'이 부족해요.':'이 남아요.'))+'</p><div class="actions list">'+btn('결과 공유하기','요약 복사 또는 기기로 공유','shareIt()','primary')+'<button onclick="window.print()">결과 인쇄 / PDF 저장</button></div><h3>하나만 바꿔 본다면?</h3><small>항목을 누르면 선택을 바꾸고 바로 비교할 수 있어요.</small><div class="receipt">'+answers.map(([t,v],i)=>'<button onclick="step='+i+';question()"><span>'+qs[i][0]+'<small>'+t+'</small></span>'+man(v)+'  ›</button>').join('')+'</div><div class="actions list" style="margin-top:22px"><button onclick="setup()">가구·급여 조건 수정</button><button onclick="home()">처음부터 다시 하기 ↻</button></div>',11)}
-async function shareIt(){try{if(navigator.share)return await navigator.share({text:window.report});await navigator.clipboard.writeText(window.report);alert('결과를 복사했어요.')}catch(e){if(e.name!=='AbortError')prompt('아래 내용을 복사하세요.',window.report.replaceAll('\n',' / '))}}
+let c=calc(),[name,comment]=ending(c),floor=c.buy&&c.loan?Math.ceil(Math.max(0,c.debtpay/.4-c.b)):0,target=Math.max(c.target,s.free?0:floor),annual=target*12,after=s.d?round(target*c.z+round(c.b*c.z)-c.need-c.one):c.left-c.one;
+let title1=s.d?'필요한 본인 세전 연봉':c.left<0?'저축 목표까지 매달 부족한 돈':'저축하고 매달 남는 돈',value=s.d?M(annual):M(Math.abs(c.left));
+let editrow=(id,t,x)=>'<button onclick="edit(\''+id+'\')"><span>'+t+'</span><span class="cash">'+x+' ›</span></button>';
+let cost=(s.d?row('배우자 세후 월급',M(c.net)):row('가구 세후 월급',M(c.net)))+row('매월 생활비 · 원리금 포함',M(c.life))+row('저축 목표',M(c.save))+row('매월 지원금',M(c.grant))+row('월 교육비 · 생활비에 포함',M(c.study))+row('연간 교육비 환산',M(c.study*12))+row('필요한 세후 가구 급여',M(Math.max(0,c.need)))+row('생활비 기준 본인 세전 연봉',M(c.annual))+(floor?row('게임 상환 조건상 본인 연봉',M(floor*12)):'')+(s.leave<100?row('근무 조정 전 필요 연봉 약',M(Math.ceil(target*100/s.leave)*12)):'');
+let h='<div class="hero"><span class="tag">MONTHLY REPORT · '+(s.free?'판타지':'현실')+'</span><h2>'+name+'</h2><p>'+comment+'</p></div><div class="smallart">'+art+'</div><div class="sum"><small>'+title1+'</small><strong>'+value+'</strong><small>평소 한 달 기준 · 출산과 계약, 돌발 사건 별도</small></div>'+panel(cost);
+if(c.liquid<0)h+=note('초기 자금 '+M(-c.liquid)+' 부족 · 별도 조달 비용은 제외했어요.');
+h+='<h3>이번 달에만 생긴 일</h3>'+panel(order().filter(x=>!x.startsWith('q')).map(x=>{let a=s.answers[x];return row(a.t+' · '+a.n,(a.v<0?'+':'')+M(-a.v))}).join('')+row('이번 달 순지출 변동',M(c.one))+row((s.d?'필요 연봉 적용 시 ':'')+'이번 달 잔액',M(after)))+'<h3>계약 직후 자산 명세</h3>'+panel(row('준비한 현금 · 가족 지원 포함',M(s.cash+s.gift))+row('출산 순비용',M(c.delivery))+row('주거 계약 비용 · 세금 등',M(c.fees0))+row('주거 자기자금 + 차량 선납',M(c.own+c.down))+row('남은 현금',M(c.liquid))+row(c.buy?'주택 자산':'임차 보증금',M(c.price))+row('차량',M(c.car))+row('대출·할부·기존 빚',M(c.loan+c.car-c.down+s.debt))+row('순자산',M(c.wealth))+row('이번 달 말 예상 현금',M(c.liquid+after+c.save))+row('주택 원금 잔액 · 계약 시',M(c.loan))+row('월 주거 대출 상환',M(c.mp))+row('매매 대출 총이자',M(c.buy?Math.max(0,c.mp*12*s.term-c.loan):0))+'<small>순자산은 계약 시점, 월말 현금은 저축액을 포함한 금액이에요. 역산 모드는 필요 연봉을 적용해요.</small>');
+if(c.buy){let change=[.2,-.15,0][s.shock],sh=pay(c.loan,s.rate+1,s.term);h+='<h3>만약 집값이 흔들리면?</h3>'+panel(select('shock','가상 시세 이벤트',['옆집 신고가 +20%','같은 집인데 −15%','평온한 보합'])+row('변동 후 순자산',M(c.wealth+c.price*change))+joke('집값은 움직여도 통장에는 입금되지 않습니다.')+(c.loan?row('금리가 1%p 오르면 월 원리금',M(sh)):'')+'<small>위 월 정산에는 반영하지 않은 별도 실험이에요.</small>')}
+h+='<div class="actions list">'+act('정산서 공유하기','shareIt()')+act('인쇄 / PDF 저장','window.print()','')+'</div><h3>하나만 바꿔 본다면?</h3><p class="thin">항목을 눌러 바로 다시 계산해요. 가족과 소득을 다시 설정하면 처음부터 선택해요.</p><div class="receipt">'+editrow('house',s.name+' · 월 주거비',M(c.homeCost))+editrow('car','교통·할부',M(s.run+c.cp))+row('기존 월 원리금',M(s.repay));
+for(let i=0;i<kids();i++)h+=editrow('child'+i,(i+1)+'번째 · 만 '+age(i)+'세<small>양육 '+M(s.cost[i]??base(age(i)))+' + 교육 '+M(edu(i))+'</small>',M((s.cost[i]??base(age(i)))+edu(i)));
+h+=Q.map(([t],i)=>editrow('q'+i,t+'<small>'+s.answers['q'+i].n+'</small>',M(s.answers['q'+i].v))).join('')+'</div>'+joke('돈이 더 필요했던 걸까요, 꼭 지키고 싶은 게 많았던 걸까요?')+'<div class="actions list">'+act('가족·소득 다시 설정','restart()','')+act('새 인생 뽑기','home()')+'</div>';
+s.report='얼마면 될까? | '+name+'\n'+comment+'\n'+title1+' '+value+' (가상 시뮬레이션)'+(location.protocol==='https:'?'\n'+location.origin+location.pathname:'');show(h,11)}
+function restart(){s.answers={};s.comment='';historyStack=[];editing=false;k=null;go('family')}
+async function shareIt(){try{if(navigator.share)return await navigator.share({text:s.report});await navigator.clipboard.writeText(s.report);alert('결과를 복사했어요.')}catch(e){if(e.name!=='AbortError')prompt('결과를 복사하세요.',s.report.replaceAll('\n',' '))}}
 home()
-</script></html>
+</script></body></html>
